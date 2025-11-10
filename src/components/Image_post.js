@@ -17,14 +17,22 @@ const Image_post = () => {
       try {
         setLoading(true);
 
-        const res = await axios.get(`http://localhost:5000/api/users/${user._id}/posts`);
+        const res = await axios.get(
+          `http://localhost:5000/api/users/${user._id}/posts`
+        );
+        console.log("to check", res.data);
         const allPosts = res.data || [];
 
         // Filter posts where mediaType is "image" and media is not empty
         const imageOnly = allPosts
-          .filter((post) => post.mediaType === "image" && post.media && post.media.length)
+          .filter(
+            (post) =>
+              post.mediaType === "image" && post.media && post.media.length
+          )
           .flatMap((post) => {
-            const mediaArray = Array.isArray(post.media) ? post.media : [post.media];
+            const mediaArray = Array.isArray(post.media)
+              ? post.media
+              : [post.media];
             return mediaArray.map((media) => ({
               _id: post._id,
               media,

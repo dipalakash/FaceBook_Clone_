@@ -131,6 +131,7 @@ import Register from "./pages/Register";
 import Home from "./pages/Home";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+
 import UserProfile from "./components/userProfile";
 import EditProfile from "./pages/EditProfile"; // ✅ Import new page
 import Navbar from "./components/Navbar";
@@ -139,7 +140,12 @@ import VerifyOtp from "./pages/VerifyOtp";
 import Image_post from "./components/Image_post";
 
 import Video_post from "./components/Video_post";
-// import Image_post from "./components/Image_post";
+import SavedPosts from "./components/SavedPost";
+import OtherUserProfile from "./components/OtherUserProfile";
+import New_Friends from "./components/New_Friends";
+import Groups from "./components/Groups";
+import GroupCreate from "./components/GroupsCreate";
+import GroupDetails from "./components/GroupDetails";
 
 // ✅ Protected route wrapper
 const ProtectedRoute = ({ children }) => {
@@ -165,7 +171,39 @@ function App() {
                 path="/reset-password/:token"
                 element={<ResetPassword />}
               />
-              <Route path="/userprofile/:id" element={<UserProfile />} />
+              {/* <Route path="/userprofile/:id" element={<UserProfile />} /> */}
+              <Route
+                path="/userprofile/:id"
+                element={
+                  <ProtectedRoute>
+                    <UserProfile />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/otheruserprofile/:id"
+                element={
+                  <ProtectedRoute>
+                    <OtherUserProfile />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/create-group"
+                element={
+                  <ProtectedRoute>
+                    <GroupCreate />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/groups/:id"
+                element={
+                  <ProtectedRoute>
+                    <GroupDetails/>
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/my-images"
                 element={
@@ -182,14 +220,28 @@ function App() {
                   </ProtectedRoute>
                 }
               />
-
-              
+              <Route
+                path="/my-friends"
+                element={
+                  <ProtectedRoute>
+                    <New_Friends />
+                  </ProtectedRoute>
+                }
+              />
               {/* ✅ Add edit-profile route */}
               <Route
                 path="/edit-profile"
                 element={
                   <ProtectedRoute>
                     <EditProfile />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/SavedPosts"
+                element={
+                  <ProtectedRoute>
+                    <SavedPosts />
                   </ProtectedRoute>
                 }
               />
@@ -200,6 +252,14 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <Home />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/groups"
+                element={
+                  <ProtectedRoute>
+                    <Groups />
                   </ProtectedRoute>
                 }
               />

@@ -6,7 +6,9 @@ import CreatePost from "../components/CreatePost";
 import Post from "../components/Post";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { FaImage, FaVideo, FaBookmark, FaUser } from "react-icons/fa";
+// import { FaImage, FaVideo, FaBookmark, FaUser,FaUsers } from "react-icons/fa";
+import { FaImage, FaVideo, FaBookmark, FaUser, FaUsers } from "react-icons/fa";
+
 import "./Home.css";
 
 const Home = () => {
@@ -70,15 +72,6 @@ const Home = () => {
       {/* Left Panel */}
       <div className="left-panel">
         <div className="left-profile">
-          {/* <img
-            src={
-              user?.profilePicture
-                ? `http://localhost:5000${user.profilePicture}`
-                : "/placeholder.svg?height=50&width=50"
-            }
-            alt="Profile"
-            className="left-profile-img"
-          /> */}
           <img
             src={formatProfilePicture(user.profilePicture)}
             alt={user.firstName}
@@ -102,8 +95,14 @@ const Home = () => {
           <li onClick={() => navigate("/my-videos")}>
             <FaVideo /> My Videos
           </li>
-          <li onClick={() => alert("Saved Posts clicked")}>
+          <li onClick={() => navigate("/SavedPosts")}>
             <FaBookmark /> Saved Posts
+          </li>
+          <li onClick={() => navigate("/my-friends")}>
+            <FaUser /> My Friends
+          </li>
+          <li onClick={() => navigate("/groups")}>
+            <FaUsers /> Groups
           </li>
         </ul>
       </div>
@@ -132,4 +131,7 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default Home; 
+
+
+

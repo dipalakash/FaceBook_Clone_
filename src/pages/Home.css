@@ -1,14 +1,14 @@
-.home-layout {
+/* .home-layout {
   display: flex;
   background-color: #f0f2f5;
-  /* padding: 20px; */
+  
   gap: 30px;
 }
 
-/* LEFT PANEL */
+
 .left-panel {
   min-width: 25%;
-  /* width: 260px; */
+  
   background-color: #fff;
   padding: 16px;
   border-radius: 10px;
@@ -62,7 +62,6 @@
   background-color: #f0f0f0;
 }
 
-/* FEED PANEL */
 .main-feed {
   flex: 1;
   width:100%;
@@ -81,4 +80,126 @@
   text-align: center;
   color: #65676b;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+} */
+/* Home.css */
+
+/* Layout */
+.home-layout {
+  display: flex;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ===== Left Panel ===== */
+.left-panel {
+  flex: 0 0 250px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.left-profile {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.user-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid #ddd;
+  transition: transform 0.2s ease;
+}
+
+.user-avatar:hover {
+  transform: scale(1.05);
+}
+
+.left-profile h3 {
+  margin: 10px 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.view-btn {
+  background: #1877f2;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.view-btn:hover {
+  background: #145dbf;
+}
+
+/* ===== Menu ===== */
+.left-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.left-menu li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.left-menu li:hover {
+  background: #f0f2f5;
+  color: #1877f2;
+}
+
+/* ===== Feed Area ===== */
+.main-feed {
+  flex: 1;
+  max-width: 700px;
+}
+
+.loading,
+.error-message,
+.no-posts {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  color: #555;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .home-layout {
+    flex-direction: column;
+  }
+  .left-panel {
+    position: relative;
+    top: unset;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .main-feed {
+    max-width: 100%;
+  }
 }
