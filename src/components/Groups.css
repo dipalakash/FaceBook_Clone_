@@ -1,0 +1,108 @@
+.groups-container {
+  display: flex;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* LEFT PANEL */
+.groups-left {
+  width: 280px;
+  background-color: #fff;
+  padding: 15px;
+  border-right: 1px solid #ddd;
+}
+
+.groups-left h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.search-box {
+  width: 100%;
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-list li {
+  padding: 10px 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu-list li:hover {
+  background-color: #f0f2f5;
+  border-radius: 8px;
+}
+
+.create-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #1877f2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.create-btn:hover {
+  background-color: #166fe5;
+}
+
+/* RIGHT PANEL */
+.groups-right {
+  flex: 1;
+  padding: 20px;
+}
+
+.group-card {
+  background-color: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.group-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.group-card h3 {
+  margin-top: 10px;
+  font-size: 20px;
+}
+.delete-btn {
+  background-color: #e53935;   /* red background */
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  margin-top: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  width: 10%;
+}
+
+.delete-btn:hover {
+  background-color: #c62828;   /* darker red on hover */
+  transform: translateY(-2px); /* subtle lift */
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+.delete-btn:active {
+  transform: translateY(0); /* reset when clicked */
+  box-shadow: none;
+}
